@@ -1,0 +1,14 @@
+* text=auto
+
+# Windows 脚本与安装器保持 CRLF
+*.ps1   text eol=crlf
+*.nsi   text eol=crlf
+*.bat   text eol=crlf
+
+# 二进制资源不做换行转换
+*.exe   binary
+*.dll   binary
+*.ico   binary
+*.png   binary
+*.rar   binary
+*.bin   binary

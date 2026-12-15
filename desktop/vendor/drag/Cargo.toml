@@ -1,0 +1,45 @@
+[package]
+name = "drag"
+version = "2.1.1"
+edition = "2021"
+license = "Apache-2.0 OR MIT"
+description = "Windows-only vendored copy of the drag crate (start a drag operation out of a window)"
+
+# 说明：上游 drag 2.1.1 在 Linux 上依赖 gtk/gdk 0.18，会与 Tauri 2.13 使用的
+# webkit2gtk 3.x（gdk-sys 0.19）在 cargo 依赖解析阶段发生 `links` 冲突。
+# 本项目只发布 Windows 版本，因此这里只保留 Windows 实现层。
+[lib]
+name = "drag"
+path = "src/lib.rs"
+
+[features]
+serde = ["dep:serde"]
+
+[dependencies]
+log = "0.4"
+raw-window-handle = "0.6"
+thiserror = "2"
+serde = { version = "1", features = ["derive"], optional = true }
+
+[target.'cfg(target_os = "windows")'.dependencies.dunce]
+version = "1.0.5"
+
+[target.'cfg(target_os = "windows")'.dependencies.windows]
+version = "0.52"
+features = [
+    "implement",
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_System_Com",
+    "Win32_System_Com_StructuredStorage",
+    "Win32_System_Ole",
+    "Win32_System_Memory",
+    "Win32_System_SystemServices",
+    "Win32_UI_Shell",
+    "Win32_UI_Shell_Common",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_Graphics_Imaging",
+]
+
+[target.'cfg(target_os = "windows")'.dependencies.windows-core]
+version = "0.58"

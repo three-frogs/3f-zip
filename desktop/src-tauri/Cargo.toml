@@ -1,0 +1,32 @@
+[package]
+name = "zip3f-desktop"
+version = "0.3.0"
+edition = "2021"
+description = "3F-ZIP 桌面端（Tauri + Vue3）"
+license = "MIT"
+
+[[bin]]
+name = "3F-ZIP"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "=2.13.0", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# 核心压缩/解压库（不启用旧 egui 界面依赖）
+zip3f = { path = "../..", default-features = false }
+# 原生文件选择对话框
+rfd = "0.17"
+# 从窗口拖出文件到资源管理器（OLE DoDragDrop 封装，Windows 专用本地副本）
+drag = { path = "../vendor/drag" }
+raw-window-handle = "0.6"
+walkdir = "2"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = true
+panic = "abort"

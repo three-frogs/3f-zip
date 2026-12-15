@@ -1,0 +1,53 @@
+[package]
+name = "zip3f"
+version = "0.3.0"
+edition = "2024"
+description = "3F-ZIP: 文件/文件夹压缩与解压缩工具，支持 zip / tar / gz / bz2 / xz / zst / 7z 等主流格式（含 GUI 与右键菜单）"
+license = "MIT"
+
+[lib]
+name = "zip3f"
+path = "src/lib.rs"
+
+[[bin]]
+name = "zip3f"
+path = "src/main.rs"
+
+# 旧版 egui 图形界面（保留可用，编译需 --features gui）
+[[bin]]
+name = "zip3f-gui"
+path = "src/bin/zip3f-gui.rs"
+required-features = ["gui"]
+
+[features]
+default = []
+# 旧版 egui GUI 所需的依赖集合（Tauri 桌面端不启用，避免重复编译大依赖）
+gui = ["dep:eframe", "dep:rfd", "dep:image", "dep:virtual-file-transfer"]
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+walkdir = "2"
+
+# 归档容器
+zip = "9"
+tar = "0.4"
+# 单文件压缩算法
+flate2 = "1"          # gzip / deflate（纯 Rust 后端）
+bzip2 = "0.5"         # bzip2
+xz2 = "0.1"           # xz / lzma
+zstd = "0.13"         # zstd
+# 7z 解压（sevenz-rust 纯 Rust 实现，仅支持解压；aes256 支持加密 7z 解压）
+sevenz-rust = { version = "0.6", features = ["aes256"] }
+# zip 传统中文编码（GBK/GB18030）文件名解码
+encoding_rs = "0.8"
+
+# ---- 以下仅旧版 egui GUI（--features gui）需要 ----
+eframe = { version = "0.37", default-features = false, features = ["default_fonts", "glow", "wgpu", "persistence"], optional = true }
+rfd = { version = "0.17", default-features = false, optional = true }
+image = { version = "0.25", default-features = false, features = ["ico", "png"], optional = true }
+virtual-file-transfer = { git = "https://github.com/hrtkysd/virtual-file-transfer", optional = true }
+
+[profile.release]
+opt-level = 3
+lto = "thin"

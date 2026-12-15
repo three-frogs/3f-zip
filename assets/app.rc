@@ -1,0 +1,25 @@
+// 3F-ZIP application icon + version info resource (English-only for windres safety)
+IDI_APP ICON "app.ico"
+
+1 VERSIONINFO
+FILEVERSION     0,2,0,0
+PRODUCTVERSION  0,2,0,0
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904b0"
+    BEGIN
+      VALUE "CompanyName", "3F"
+      VALUE "FileDescription", "3F-ZIP compression and extraction tool"
+      VALUE "FileVersion", "0.2.0"
+      VALUE "InternalName", "zip3f"
+      VALUE "ProductName", "3F-ZIP"
+      VALUE "ProductVersion", "0.2.0"
+      VALUE "LegalCopyright", "(c) 2026 3F-ZIP"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x0409, 1200
+  END
+END

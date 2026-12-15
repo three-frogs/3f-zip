@@ -1,0 +1,24 @@
+# Rust 构建产物
+/target/
+**/target/
+
+# Tauri 生成物
+desktop/src-tauri/gen/
+
+# 前端依赖与产物
+desktop/node_modules/
+desktop/dist/
+
+# 构建日志
+*.log
+*.err
+*.out
+
+# 安装包与本地打包产物
+/3F-ZIP-Setup-*.exe
+/3F-ZIP-*-源码.zip
+
+# 编辑器
+.vscode/
+.idea/
+*.swp
